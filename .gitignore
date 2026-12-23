@@ -8,3 +8,4 @@
 .clj-kondo/
 .lsp/.cache/db.transit.json
 .portal
+/api-key.txt

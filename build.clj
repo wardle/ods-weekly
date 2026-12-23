@@ -6,10 +6,7 @@
 (def version (format "1.0.%s" (b/git-count-revs nil)))
 (def class-dir "target/classes")
 (def jar-basis (b/create-basis {:project "deps.edn"}))
-(def uber-basis (b/create-basis {:project "deps.edn"
-                                 :aliases [:run]}))
 (def jar-file (format "target/%s-%s.jar" (name lib) version))
-(def uber-file (format "target/%s-server-%s.jar" (name lib) version))
 
 (defn clean [_]
   (b/delete {:path "target"}))
@@ -63,17 +60,3 @@
               :artifact  jar-file
               :pom-file  (b/pom-path {:lib       lib
                                       :class-dir class-dir})}))
-(defn uber
-  "Build an executable uberjar file for hermes HTTP server"
-  [_]
-  (clean nil)
-  (b/copy-dir {:src-dirs   ["src" "cmd" "resources"]
-               :target-dir class-dir})
-  (b/compile-clj {:basis      uber-basis
-                  :src-dirs   ["src" "cmd"]
-                  :ns-compile ['com.eldrix.dmd.cli]
-                  :class-dir  class-dir})
-  (b/uber {:class-dir class-dir
-           :uber-file uber-file
-           :basis     uber-basis
-           :main      'com.eldrix.dmd.cli}))

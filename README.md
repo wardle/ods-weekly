@@ -145,6 +145,9 @@ For example, in your clojure CLI/deps.edn file:
 com.eldrix/ods-weekly {:mvn/version "RELEASE"}
 ```
 
+To use the [Pathom](https://pathom3.wsscode.com) resolvers in `com.eldrix.odsweekly.graph`, also add
+`com.wsscode/pathom3`, which is not a dependency of this library.
+
 And then in your code (here is example usage from a REPL):
 ```clojure
 (require '[com.eldrix.odsweekly.core :as ow])
@@ -188,6 +191,11 @@ Result (although these data are public, I have redacted some of this information
 Further API documentation is [available](https://cljdoc.org/d/com.eldrix/ods-weekly).
 
 ## Development
+
+Run the tests. These download the latest release, so need a TRUD API key in `api-key.txt`:
+```shell
+clj -M:test
+```
 
 Check for outdated dependencies
 ```shell

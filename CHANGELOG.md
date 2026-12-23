@@ -1,5 +1,11 @@
 # CHANGES
 
+## [v1.0.61] - 2026-12-23
+
+* Pathom is no longer a dependency. To use `com.eldrix.odsweekly.graph`, add
+`com.wsscode/pathom3` to your own project
+* Update dependencies, including SQLite to 3.55.0, for security fixes
+
 ## [v1.0.55] - 2025-01-25
 
 * Avoid concurrent use of a single Connection by using an opaque service handle
